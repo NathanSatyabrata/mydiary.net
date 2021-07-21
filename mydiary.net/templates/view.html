@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    View
+{% endblock %}
+
+{% block main %}
+    {% for row in diary %}
+        <h1>{{row.title}}</h1>
+        <h3>Created by {{row.name}} on {{row.creationdate}}</h3>
+        <br>
+        <br>
+        <p class="block">{{row.paragraph1}}</p>
+        <br>
+        <p class="block">{{row.paragraph2}}</p>
+        <br>
+        {% if row.paragraph3 %}
+        <p class="block">{{row.paragraph3}}</p>
+        <br>
+        {% endif %}
+        {% if row.paragraph4 %}
+        <p class="block">{{row.paragraph4}}</p>
+        <br>
+        {% endif %}
+        {% if row.paragraph5 %}
+        <p class="block">{{row.paragraph5}}</p>
+        <br>
+        {% endif %}
+    <div class="row">
+        <div class="col-md-6">
+            <button type="button" class="btn btn-warning btn-lg" hidden id="edit"><a style="color: inherit" href="/edit?id={{row.diaryid}}">Edit</a></button>
+        </div>
+        <div class="col-md-6">
+            <button type="submit" class="btn btn-danger btn-lg horizontal-center text-center" id="delete" hidden><a style="color: white" href="/delete?id={{row.diaryid}}">Delete</a></button>
+        </div>
+    </div>
+    {% endfor %}
+    <!--<button type="button" class="btn btn-link"><a href="/delete?id=6">Delete</a></button> -->
+    <script>
+    creator = "{{creator}}";
+    viewer = "{{viewer}}";
+    var edit = document.getElementById("edit");
+    var deletebutton = document.getElementById("delete");
+    if (creator == viewer)
+    {
+        edit.removeAttribute("hidden");
+        deletebutton.removeAttribute("hidden");
+    }
+    </script>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Settings
+{% endblock %}
+
+{% block main %}
+{% if get_flashed_messages() %}
+        <header>
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                <div class="alert alert-{{category}} alert-dismissible fade show text-center" role="alert">
+                        {{message}}
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                {% endfor %}
+                {% endwith %}
+        </header>
+{% endif %}
+    <header class="header">
+        List of users with the name: {{names}}
+    </header>
+    <!-- bootstrap list -->
+    {% if not listofnames %}
+        <h2 style="text-align:center">There are no users for "{{names}}"</h2>
+        {% else %}
+        <div class="list-group">
+            <a class="list-group-item">Username | Creation Date</a>
+                {% for row in listofnames %}
+                    <a href="/profile?id={{row.id}}" class="list-group-item list-group-item-action">{{row.name}} | {{row.date}}</a>
+                {% endfor %}
+        </div>
+    {% endif %}
+{% endblock %}

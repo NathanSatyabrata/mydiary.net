@@ -1,0 +1,63 @@
+body{
+    background-image: url(greybackground.jpeg);
+}
+
+.header{
+    margin-top:50px;
+    text-align:center;
+    font-family:"Courier New";
+    font-size:65px;
+}
+
+.loginpage{
+    width:600px;
+    height:500px;
+    border-radius:25px;
+    background-color:#fff;
+    box-shadow:5px 5px;
+    margin-left:auto;
+    margin-right:auto;
+    padding:20px;
+}
+
+.img
+{
+    height:70px;
+    width:80px;
+}
+
+.center
+{
+    margin-left:auto;
+    margin-right:auto;
+}
+
+.input
+{
+    border-radius:5px;
+    width:400px;
+}
+
+label{
+    font-family:verdana;
+}
+.block {
+    text-indent:50px;
+}
+
+.centered{
+    text-align:center;
+}
+
+.horizontal-center{
+    left:50%;
+}
+
+.box{
+    margin-left:auto;
+    margin-right:auto;
+    border:2px solid black;
+    width:700px;
+    height:400px;
+    padding:20px;
+}

@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Profile
+{% endblock %}
+
+{% block main %}
+<header class="header">
+    {{userdata[0]["name"]}}'s profile
+</header>
+
+<div class="box">
+    <header style="text-align:center; font-size: 30px; font-family: verdana">User Information</header>
+    <br>
+    <p>Username: <b>{{userdata[0]["name"]}}</b></p>
+    <p>Account creation date: <b>{{userdata[0]["date"]}}</b></p>
+    <p>Amount of diaries being written now: <b>{{userdata[0]["diaries"]}}</b></p>
+    <p>Total amount of diaries written: <b>{{userdata[0]["totaldiary"]}}</b></p>
+    <br>
+    <button type="submit" class="btn btn-primary btn-lg col text-center"><a style="color: white" href="/viewdiaries?id={{userdata[0]["id"]}}">View {{userdata[0]["name"]}}'s diaries</button>
+</div>
+{% endblock %}

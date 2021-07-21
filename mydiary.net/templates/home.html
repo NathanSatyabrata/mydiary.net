@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Home
+{% endblock %}
+
+{% block main %}
+    {% with name = data[0]["name"] %}
+    <header class="header">
+        Welcome to MyDiary.net, {{name}}!
+    </header>
+    {% endwith %}
+    <h2 style="margin-top:50px; text-align:center">Here are 5 different diaries made by the MyDiary.net Community!</h2>
+    <!-- bootstrap table -->
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Creator</th>
+                <th>Title of Diary</th>
+                <th>Day of Creation</th>
+                <th>View</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in random %}
+                <tr>
+                    <td>
+                        <a href="/profile?id={{row.creator_id}}">{{row.name}}</a>
+                    </td>
+                    <td>
+                        {{row.title}}
+                    </td>
+                    <td>
+                        {{row.creationdate}}
+                    </td>
+                    <td>
+                        <a href="/view?id={{row.diaryid}}">view</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

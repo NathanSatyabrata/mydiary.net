@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <!-- bootstrap -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/css/bootstrap.min.css" integrity="sha384-TX8t27EcRE3e/ihU7zmQxVncDAy5uIKz4rEkgIXeMed4M0jlfIDPvg6uqKI2xXr2" crossorigin="anonymous">
+        <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ho+j7jyWK8fNQe+A12Hb8AhRq26LrZ/JpcUGGOn+Y7RsweNrtN/tE3MoK7ZeZDyx" crossorigin="anonymous"></script>
+        <!-- styles.css -->
+        <link href="/static/styles.css" rel="stylesheet">
+        
+        <link href="/static/notebook.ico" rel="icon">
+        <title>
+            MyDiary.net: {% block title %} {% endblock %}
+        </title>
+    </head>
+    <body>
+        <!-- bootstrap alert -->
+        {% if get_flashed_messages() %}
+            <header>
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                <div class="alert alert-{{category}} alert-dismissible fade show text-center" role="alert">
+                        {{message}}
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                {% endfor %}
+                {% endwith %}
+            </header>
+        {% endif %}
+        <!-- header -->
+        <table class="header center">
+            <tr>
+                <td>
+                    <header>
+                        MyDiary.net
+                    </header>
+                </td>
+                <td>
+                    <img class="img" src="/static/notebook.png">
+                </td>
+            </tr>
+        </table>
+        
+        <div class="loginpage">
+            <div style="font-size: 30px;text-align:center">
+                <b>Login Here</b>
+            </div>
+            <br>
+            <form action="/login" method="post">
+                <div>
+                    <label>Username</label>
+                    <input type="text" autocomplete="off" placeholder="Insert username here" name="username" class="form-control" value="{{username}}">
+                </div>
+                <br>
+                <div>
+                    <label>Password</label>
+                    <input type="password" autocomplete="off" placeholder="Insert password here" name="password" class="form-control" value="{{password}}">
+                </div>
+                <button style="margin-top: 30px; margin-bottom:25px; background-color: #800080" class="btn btn-primary btn-large btn-block" type="submit">Log In</button>
+                Not a user yet? <a href="/register">Register</a> for an account!
+            </form>
+        </div>
+    </body>
+</html>

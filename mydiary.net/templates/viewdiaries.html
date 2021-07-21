@@ -1,0 +1,63 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Diaries
+{% endblock %}
+
+{% block main %}
+{% if get_flashed_messages() %}
+            <header>
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                <div class="alert alert-{{category}} alert-dismissible fade show text-center" role="alert">
+                        {{message}}
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                {% endfor %}
+                {% endwith %}
+            </header>
+        {% endif %}
+{% with name = userdata[0]["name"] %}
+    <header class="header">
+        {{name}}'s Diaries
+    </header>
+{% endwith %}
+<!--bootstrap table -->
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Title of Diary</th>
+                <th>Day of Creation</th>
+                <th>Private</th>
+                <th>View</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in userdiaries %}
+                <tr>
+                    <td>{{row.title}}</td>
+                    <td>{{row.creationdate}}</td>
+                    {% if row.private == 1 %}
+                        <td>
+                            No
+                        </td>
+                    {% endif %}
+                    {% if row.private == 0 %}
+                        <td>
+                            Yes
+                        </td>
+                    {% endif %}
+                    {% if row.private == 1 %}
+                        <td>
+                            <a href="/view?id={{row.diaryid}}">view</a>
+                        </td>
+                    {% elif row.private == 0 %}
+                        <td>Unable to view</td>
+                    {% endif %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

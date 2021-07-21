@@ -1,0 +1,174 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Create
+{% endblock %}
+
+{% block main %}
+{% if get_flashed_messages() %}
+            <header>
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                <div class="alert alert-{{category}} alert-dismissible fade show text-center" role="alert">
+                        {{message}}
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                {% endfor %}
+                {% endwith %}
+            </header>
+{% endif %}
+    <header class="header">
+        <u>Create a Diary</u>
+    </header>
+    <br>
+    <form action="/create" method="post">
+        <div class="form-group">
+            <label>Enter Diary Title (REQUIRED)</label>
+            <input type="text" class="form-control form-control-lg" name="title" id="titlediary" autocomplete="off" placeholder="Blog Title">
+        </div>
+        <p>0/70 characters typed</p>
+        <div class="form-group">
+            <label>Paragraph 1 (REQUIRED)</label>
+            <textarea class="form-control" id="content0" autocomplete="off" rows="5" name="body1"></textarea>
+        </div>
+        <p>0/600 characters typed</p>
+        <div class="form-group">
+            <label>Paragraph 2 (REQUIRED)</label>
+            <textarea class="form-control" id="content1" autocomplete="off" rows="5" name="body2"></textarea>
+        </div>
+        <p>0/600 characters typed</p>
+        <div class="form-group">
+            <label>Paragraph 3 (OPTIONAL)</label>
+            <textarea class="form-control" id="content2" autocomplete="off" rows="5" name="body3"></textarea>
+        </div>
+        <p>0/600 characters typed</p>
+        <div class="form-group">
+            <label>Paragraph 4 (OPTIONAL)</label>
+            <textarea class="form-control" id="content3" autocomplete="off" rows="5" name="body4"></textarea>
+        </div>
+        <p>0/600 characters typed</p>
+        <div class="form-group">
+            <label>Paragraph 5 (OPTIONAL)</label>
+            <textarea class="form-control" id="content4" autocomplete="off" rows="5" name="body5"></textarea>
+        </div>
+        <p>0/600 characters typed</p>
+        <button class="btn btn-primary btn-large btn-block" type="submit" id="submitbutton" disabled>Create Post</button>
+    </form>
+    <script>
+        var areas = document.getElementsByTagName("TEXTAREA");
+        var labels = document.getElementsByTagName("P");
+        var button = document.getElementById("submitbutton");
+        var title = document.getElementById("titlediary");
+        check1 = false;
+        check2 = false;
+        check3 = false;
+        //string = "{{name}}";
+        //title.value = string;
+        string1 = "{{title}}";
+        string2 = "{{body}}";
+        string3 = "{{body2}}";
+        string4 = "{{body3}}";
+        string5 = "{{body4}}";
+        string6 = "{{body5}}";
+        
+        title.value = string1;
+        areas[0].value = string2;
+        areas[1].value = string3;
+        areas[2].value = string4;
+        areas[3].value = string5;
+        areas[4].value = string6;
+        
+        labels[0].innerHTML = title.value.length + "/70 characters typed";
+        labels[1].innerHTML = areas[0].value.length + "/600 characters typed";
+        labels[2].innerHTML = areas[1].value.length + "/600 characters typed";
+        labels[3].innerHTML = areas[2].value.length + "/600 characters typed";
+        labels[4].innerHTML = areas[3].value.length + "/600 characters typed";
+        labels[5].innerHTML = areas[4].value.length + "/600 characters typed";
+        
+        title.addEventListener('keyup', function(){
+            labels[0].innerHTML = title.value.length + "/70 characters typed";
+            if (title.value.length < 5 || title.value.length > 70)
+            {
+                check1 = false;
+            }
+            else
+            {
+                check1 = true;
+            }
+            if (check1 == true && check2 == true && check3 == true)
+            {
+                button.disabled = false;
+            }
+            else
+            {
+                button.disabled = true;
+            }
+        });
+        areas[0].addEventListener('keyup', function(){
+            labels[1].innerHTML = areas[0].value.length + "/600 characters typed";
+            if (areas[0].value.length < 50 || areas[0].value.length > 600)
+            {
+                check2 = false;
+            }
+            else
+            {
+                check2 = true;
+            }
+            if (check1 == true && check2 == true && check3 == true)
+            {
+                button.disabled = false;
+            }
+            else
+            {
+                button.disabled = true;
+            }
+        });
+        areas[1].addEventListener('keyup', function(){
+            labels[2].innerHTML = areas[1].value.length + "/600 characters typed";
+            if (areas[1].value.length < 50 || areas[1].value.length > 600)
+            {
+                check3 = false;
+            }
+            else
+            {
+                check3 = true;
+            }
+            if (check1 == true && check2 == true && check3 == true)
+            {
+                button.disabled = false;
+            }
+            else
+            {
+                button.disabled = true;
+            }
+        });
+        areas[2].addEventListener('keyup', function(){
+            labels[3].innerHTML = areas[2].value.length + "/600 characters typed";
+        });
+        areas[3].addEventListener('keyup', function(){
+            labels[4].innerHTML = areas[3].value.length + "/600 characters typed";
+        });
+        areas[4].addEventListener('keyup', function(){
+            labels[5].innerHTML = areas[4].value.length + "/600 characters typed";
+        });
+        
+        if (title.value.length >= 5 && title.value.length <= 70)
+        {
+            check1 = true;
+        }
+        if (areas[0].value.length >= 50 && areas[0].value.length <= 600)
+        {
+            check2 = true;
+        }
+        if (areas[1].value.length >= 50 && areas[1].value.length <= 600)
+        {
+            check3 = true;
+        }
+        if (check1 == true && check2 == true && check3 == true)
+        {
+            button.disabled = false;
+        }
+    </script>
+{% endblock %}
