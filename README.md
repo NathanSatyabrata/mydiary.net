@@ -39,9 +39,31 @@ py -3 -m venv .venv
 .venv\Scripts\python.exe -m flask --app mydiary.net/application.py run
 ```
 
+## Open the website after starting Flask
+
+Flask does **not** automatically open a browser. After the final setup command,
+wait until your terminal displays:
+
+```text
+ * Running on http://127.0.0.1:5000
+INFO: Press CTRL+C to quit
+```
+
+Leave that terminal running. Open Safari, Chrome, or another browser on the
+same computer and enter **http://127.0.0.1:5000** in the address bar.
+
+`127.0.0.1` means your own computer. This is not a publicly hosted website:
+clicking the address in GitHub will only work after you start Flask locally.
+Use the exact port shown in your terminal: the default command uses **5000**,
+not 5001. Closing the terminal or pressing Ctrl+C stops the website.
+
+The development-server warning is expected for this local demo, and pip's
+update notice does not mean installation failed. If the terminal shows an
+error instead of `Running on ...`, resolve that error before opening the page.
+
 ## Using the app
 
-Open http://127.0.0.1:5000 in your browser. Register a new test account, log in,
+Once the page opens, register a new test account, log in,
 and use the navigation bar to create diaries, view or edit your entries, search
 for users, and explore settings. Use invented data and a test-only password.
 Press Ctrl+C in the terminal to stop the server.
@@ -49,10 +71,6 @@ Press Ctrl+C in the terminal to stop the server.
 On subsequent runs, activate your virtual environment and run the same Flask
 command. Alternatively, `python mydiary.net/application.py` starts the local
 server from the repository root. Debug mode is off by default.
-
-On cs50.dev, install the dependencies in your environment and use the Flask
-command above, then follow the environment's forwarded-port browser link. Keep
-the forwarded port private; this is not a public deployment procedure.
 
 ## Database and sessions
 
@@ -78,12 +96,26 @@ Tests use temporary databases, not historical or personal entries. They check
 local startup and the basic account/diary workflow, not production security.
 
 - Missing module: use the virtual environment's Python and reinstall the requirements.
-- Port 5000 in use: append `--port 5001` to the Flask command and open
-  http://127.0.0.1:5001 instead.
+- Page will not open: confirm Flask is still running and the browser address
+  matches the port in the terminal. Use `http://`, not `https://`.
 - App not found: run from the repository root and keep the full
   `--app mydiary.net/application.py` argument.
 - Existing accounts missing: this is intentional; register a test account in
   the new local database instead of using the historical tracked database.
+
+### Port 5000 unavailable or access denied
+
+If port 5000 is occupied or its browser page says access denied, press Ctrl+C
+in the Flask terminal, then start the app on port 5001:
+
+```bash
+python -m flask --app mydiary.net/application.py run --port 5001
+```
+
+On Windows, use `.venv\Scripts\python.exe` instead of `python` if the environment
+is not activated. Wait for `Running on http://127.0.0.1:5001`, leave the terminal
+running, and open **http://127.0.0.1:5001**. The browser address must change when
+you change the server port.
 
 ## Original project description
 
