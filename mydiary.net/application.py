@@ -1,21 +1,32 @@
 from cs50 import SQL
 from flask import Flask, redirect, render_template, request, session, flash, url_for
 from flask_session import Session
-from werkzeug.exceptions import default_exceptions, HTTPException, InternalServerError
 from werkzeug.security import check_password_hash, generate_password_hash
 from helpers import loggedin
-from tempfile import mkdtemp
+from cachelib.file import FileSystemCache
+from pathlib import Path
+import os
+import sqlite3
 from datetime import datetime
 
 app = Flask(__name__)
 
+BASE_DIR = Path(__file__).resolve().parent
+DATA_DIR = Path(os.environ.get("MYDIARY_DATA_DIR", str(BASE_DIR / "instance"))).resolve()
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+DATABASE = DATA_DIR / "diary.db"
+# Initialize only the local demo database, never the historical tracked database.
+with sqlite3.connect(DATABASE) as connection:
+    connection.executescript((BASE_DIR / "schema.sql").read_text())
+
 app.config["TEMPLATES_AUTO_RELOAD"] = True
-app.config["SESSION_TYPE"] = "filesystem"
-app.config["SESSION_FILE_DIR"] = mkdtemp()
+app.config["SESSION_TYPE"] = "cachelib"
+app.config["SESSION_CACHELIB"] = FileSystemCache(str(DATA_DIR / "sessions"))
 app.config["SESSION_PERMANENT"] = False
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 Session(app)
 
-db = SQL("sqlite:///diary.db")
+db = SQL(f"sqlite:///{DATABASE.as_posix()}")
 
 @app.route("/")
 @loggedin
@@ -352,5 +363,4 @@ def search():
         return render_template("search.html", data=data)
         
 if __name__ == "__main__":
-    db.create_all()
-    app.run(debug=True)
+    app.run()

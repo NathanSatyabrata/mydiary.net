@@ -1,4 +1,92 @@
 # MyDiary.net
+
+A Flask and SQLite diary application originally built for CS50x 2021.
+Follow the steps below to run a local demo with a new, empty database.
+
+## Local demo only
+
+Do not deploy this version publicly or enter sensitive information. Server-side
+ownership/privacy checks and CSRF protection still need work. A private flag in
+the UI is not sufficient protection against direct requests to diary routes.
+
+The historical tracked `mydiary.net/diary.db` contains existing records. The app
+does not use it by default. Its contents and Git history remain public until
+separately reviewed and remediated; ignoring new local data does not remove it.
+
+## Setup on macOS or Linux
+
+Use Python 3.10 or later and Git. In a terminal:
+
+```bash
+git clone https://github.com/NathanSatyabrata/mydiary.net.git
+cd mydiary.net
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r mydiary.net/requirements.txt
+python -m flask --app mydiary.net/application.py run
+```
+
+There are two nested folders named `mydiary.net`: the repository and the app.
+Run the commands above from the repository root, where this README lives.
+
+## Setup on Windows PowerShell
+
+```powershell
+git clone https://github.com/NathanSatyabrata/mydiary.net.git
+cd mydiary.net
+py -3 -m venv .venv
+.venv\Scripts\python.exe -m pip install -r mydiary.net/requirements.txt
+.venv\Scripts\python.exe -m flask --app mydiary.net/application.py run
+```
+
+## Using the app
+
+Open http://127.0.0.1:5000 in your browser. Register a new test account, log in,
+and use the navigation bar to create diaries, view or edit your entries, search
+for users, and explore settings. Use invented data and a test-only password.
+Press Ctrl+C in the terminal to stop the server.
+
+On subsequent runs, activate your virtual environment and run the same Flask
+command. Alternatively, `python mydiary.net/application.py` starts the local
+server from the repository root. Debug mode is off by default.
+
+On cs50.dev, install the dependencies in your environment and use the Flask
+command above, then follow the environment's forwarded-port browser link. Keep
+the forwarded port private; this is not a public deployment procedure.
+
+## Database and sessions
+
+The first startup creates tables from `schema.sql` in a new database at
+`mydiary.net/instance/diary.db`. Later starts preserve your local entries.
+Sessions are stored under the same `instance` folder. Both are ignored by Git.
+No external database, API key, or pre-existing user account is required.
+
+For isolated tests or another data location, set `MYDIARY_DATA_DIR` to an absolute
+directory path before starting the app. It defaults to the app's `instance`
+folder regardless of your terminal's working directory. Back up your local
+database before changing or removing any data.
+
+## Tests and troubleshooting
+
+From the repository root with dependencies installed:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Tests use temporary databases, not historical or personal entries. They check
+local startup and the basic account/diary workflow, not production security.
+
+- Missing module: use the virtual environment's Python and reinstall the requirements.
+- Port 5000 in use: append `--port 5001` to the Flask command and open
+  http://127.0.0.1:5001 instead.
+- App not found: run from the repository root and keep the full
+  `--app mydiary.net/application.py` argument.
+- Existing accounts missing: this is intentional; register a test account in
+  the new local database instead of using the historical tracked database.
+
+## Original project description
+
 #### Video Demo: https://youtu.be/HzOB80U7tIE
 #### Description: 
 ##### Paragraph 1 (general overview):
